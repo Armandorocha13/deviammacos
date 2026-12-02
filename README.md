@@ -9,7 +9,7 @@ Visual estilo macOS, em modo escuro, para **Debian 13 com Xfce**. Inclui barra s
 Abra o **Terminal** na área de trabalho (não use sudo) e rode:
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash
 ```
 
 O script pede sua senha uma vez e leva de 10 a 20 minutos. No fim, **saia da sessão e entre de novo**.
@@ -19,7 +19,7 @@ O script pede sua senha uma vez e leva de 10 a 20 minutos. No fim, **saia da ses
 Para instalar sem o desfoque (vidro fosco), que é o efeito mais pesado:
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --leve
+curl -fsSL https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --leve
 ```
 
 ## Outras opções

@@ -3,7 +3,7 @@
 #  deviammacos - visual estilo macOS (escuro) para Debian 13 com Xfce
 #
 #  Uso (direto do terminal, na sessão gráfica, como usuário normal):
-#    wget -qO- https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash
+#    curl -fsSL https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash
 #
 #  Opções (depois de "bash -s --"):
 #    --leve          sem desfoque (para placa de vídeo fraca)
@@ -12,7 +12,7 @@
 #    --desfazer      volta o visual que estava antes da instalação
 #
 #  Exemplo:
-#    wget -qO- https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --leve
+#    curl -fsSL https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --leve
 # =============================================================================
 
 # Tudo fica dentro de main(): assim o bash lê o script inteiro antes de rodar,
@@ -57,7 +57,11 @@ checagens() {
     *XFCE*|*xfce*) ;;
     *) warn "a sessão atual não parece ser Xfce (${XDG_CURRENT_DESKTOP:-desconhecida}). Continuando mesmo assim." ;;
   esac
-  wget -q --spider https://github.com 2>/dev/null || fail "sem internet. Conecte e rode de novo."
+  if command -v curl >/dev/null; then
+    curl -fsS -o /dev/null https://github.com 2>/dev/null || fail "sem internet. Conecte e rode de novo."
+  elif command -v wget >/dev/null; then
+    wget -q --spider https://github.com 2>/dev/null || fail "sem internet. Conecte e rode de novo."
+  fi
 
   info "Vou precisar da sua senha para instalar pacotes."
   sudo -v </dev/tty || fail "não foi possível usar o sudo. Seu usuário precisa ser administrador."
@@ -524,7 +528,7 @@ main() {
   echo "    deviammacos-modo leve        # tira o desfoque se ficar lento"
   echo "    deviammacos-modo completo    # volta o vidro fosco"
   echo "    deviammacos-modo desligado   # desliga todos os efeitos"
-  echo "    wget -qO- https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --desfazer"
+  echo "    curl -fsSL https://raw.githubusercontent.com/Armandorocha13/deviammacos/main/install.sh | bash -s -- --desfazer"
   echo
 }
 
